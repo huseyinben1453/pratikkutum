@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="PratikKutum - Ücretsiz Türkçe ve İngilizce çevrimiçi araçlar.">
+<title>PratikKutum - Akıllı Araçlar</title>
+<style>
+:root{--bg:#080d19;--panel:#111c30;--line:#263a56;--blue:#43baff;--cyan:#55e1d2;--text:#f0f6ff;--muted:#9aabc2}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#173b60 0%,#080d19 60%);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5%,calc((100% - 1120px)/2));background:#080d19eF;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px}.logo span{color:var(--blue)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.lang,.secondary{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 16px}
+main{max-width:1120px;margin:auto;padding:65px 22px 55px}
+.hero{text-align:center;padding:25px 0 40px}
+.tag{display:inline-block;color:var(--cyan);border:1px solid #28617d;background:#10283c;padding:9px 15px;border-radius:30px;font-size:12px;letter-spacing:1px}
+h1{font-size:clamp(38px,6vw,65px);letter-spacing:-2px;line-height:1.12;margin:24px 0 15px}
+h1 span{background:linear-gradient(90deg,var(--blue),var(--cyan));background-clip:text;color:transparent}
+.hero p{color:var(--muted);line-height:1.7;max-width:600px;margin:0 auto 25px}
+.search{display:flex;max-width:580px;margin:auto;padding:7px;border:1px solid var(--line);background:var(--panel);border-radius:14px}
+.search input{flex:1;min-width:0;border:0;background:transparent;color:white;padding:12px;outline:none}
+.action{border:0;background:linear-gradient(110deg,#2188e7,#36c5ce);color:#071523;padding:12px 19px;border-radius:10px;font-weight:bold}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:25px 0 18px}
+h2{font-size:23px}
+.sectionhead small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(145deg,#152641,#101a2b);border:1px solid var(--line);border-radius:17px;padding:22px;color:var(--text);text-align:left;min-height:155px;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 12px 30px #168cce20}
+.icon{font-size:27px;margin-bottom:13px}
+.card strong{display:block;margin-bottom:8px}
+.card p{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
+.workspace{display:none;margin-top:28px;padding:25px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.workspace.show{display:block}
+.worktop{display:flex;justify-content:space-between;align-items:center}
+.worktop h2{font-size:21px}
+.close{border:0;background:none;color:var(--muted);font-size:25px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:13px;color:var(--muted)}
+.field input,.field textarea,.field select{width:100%;background:#091321;color:white;border:1px solid var(--line);border-radius:10px;padding:13px}
+.field textarea{min-height:120px;resize:vertical}
+.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.result{margin-top:18px;padding:16px;background:#10283b;border:1px solid #28617d;border-radius:12px;color:var(--cyan);font-weight:bold;overflow-wrap:anywhere;white-space:pre-wrap;min-height:48px}
+footer{text-align:center;border-top:1px solid var(--line);padding:28px;color:var(--muted);font-size:13px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){header{padding:0 16px}main{padding:35px 15px}.grid{gap:10px}.card{padding:15px;min-height:145px}.fields{grid-template-columns:1fr}.sectionhead small{display:none}h1{letter-spacing:-1px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">Pratik<span>Kutum.</span></div>
+ <button class="lang" id="lang">EN</button>
+</header>
+<main>
+<section class="hero">
+ <div class="tag" id="tag">✦ ÜCRETSİZ AKILLI ARAÇLAR</div>
+ <h1 id="headline">İşlerini kolaylaştır.<br><span>Zamanını geri kazan.</span></h1>
+ <p id="intro">Hesaplama, dönüştürme ve metin araçları. İhtiyacın olan her şey tek bir yerde.</p>
+ <div class="search">
+  <input id="search" placeholder="Bir araç ara...">
+  <button class="action" id="searchBtn">Ara</button>
+ </div>
+</section>
+<section id="tools">
+ <div class="sectionhead"><h2 id="toolsTitle">Popüler araçlar</h2><small id="count">8 ücretsiz araç</small></div>
+ <div class="grid" id="grid"></div>
+</section>
+<section class="workspace" id="workspace">
+ <div class="worktop"><h2 id="workTitle">Araç</h2><button class="close" id="close">×</button></div>
+ <div id="formArea"></div>
+ <div class="actions">
+  <button class="action" id="calculate">Hesapla</button>
+  <button class="secondary" id="reset">Temizle</button>
+ </div>
+ <div class="result" id="result" aria-live="polite">Sonuç burada görünecek.</div>
+</section>
+<section style="text-align:center;margin-top:55px">
+ <h2 id="aboutTitle">Her şey daha pratik.</h2>
+ <p id="aboutText" style="color:var(--muted);line-height:1.8">PratikKutum, günlük dijital işlerini kolaylaştırmak için tasarlanmıştır.</p>
+</section>
+</main>
+<footer>© 2026 PratikKutum · <span id="foot">Basit. Hızlı. Ücretsiz.</span></footer>
+<script>
+const data={
+tr:{
+tag:"✦ ÜCRETSİZ AKILLI ARAÇLAR",
+headline:'İşlerini kolaylaştır.<br><span>Zamanını geri kazan.</span>',
+intro:"Hesaplama, dönüştürme ve metin araçları. İhtiyacın olan her şey tek bir yerde.",
+search:"Bir araç ara...",searchBtn:"Ara",tools:"Popüler araçlar",count:"8 ücretsiz araç",
+about:"Her şey daha pratik.",aboutText:"PratikKutum, günlük dijital işlerini kolaylaştırmak için tasarlanmıştır.",
+foot:"Basit. Hızlı. Ücretsiz.",calc:"Hesapla",reset:"Temizle",back:"Geri",
+titles:["Yaş Hesaplama","Tarih Farkı","Yüzde Hesaplama","KDV Hesaplama","Kelime Sayacı","Birim Dönüştürücü","Zaman Hesaplama","Şifre Oluşturucu"],
+desc:["Yaşını yıl, ay ve gün olarak öğren.","İki tarih arasındaki günleri bul.","Yüzde ve oran hesapla.","KDV dahil fiyatı hesapla.","Kelime ve karakterleri say.","Uzunluk birimlerini dönüştür.","Dakika ekle veya çıkar.","Rastgele şifre oluştur."],
+labels:["Doğum tarihi","Başlangıç tarihi","Bitiş tarihi","Sayı","Yüzde (%)","Tutar","KDV oranı (%)","Metnini yaz","Değer","Başlangıç birimi","Hedef birim","Saat","Eklenecek dakika","Şifre uzunluğu"],
+placeholder:"Sonuç burada görünecek.",invalid:"Lütfen geçerli değerler gir.",units:["Metre","Kilometre","Santimetre","Milimetre"],
+days:"gün",years:"yıl",months:"ay"
+},
+en:{
+tag:"✦ FREE SMART TOOLS",
+headline:'Make things easier.<br><span>Take back your time.</span>',
+intro:"Calculators, converters and text tools. Everything you need in one place.",
+search:"Search for a tool...",searchBtn:"Search",tools:"Popular tools",count:"8 free tools",
+about:"Everything made simpler.",aboutText:"PratikKutum is designed to make your everyday digital tasks easier.",
+foot:"Simple. Fast. Free.",calc:"Calculate",reset:"Clear",back:"Back",
+titles:["Age Calculator","Date Difference","Percentage Calculator","VAT Calculator","Word Counter","Unit Converter","Time Calculator","Password Generator"],
+desc:["Find your age in years, months and days.","Find the days between two dates.","Calculate percentages and ratios.","Calculate VAT inclusive price.","Count words and characters.","Convert length units.","Add or subtract minutes.","Generate a random password."],
+labels:["Date of birth","Start date","End date","Number","Percentage (%)","Amount","VAT rate (%)","Enter your text","Value","From unit","To unit","Time","Minutes to add","Password length"],
+placeholder:"Your result will appear here.",invalid:"Please enter valid values.",units:["Meter","Kilometer","Centimeter","Millimeter"],
+days:"days",years:"years",months:"months"
+}
+};
+const tools=[
+{id:"age",icon:"🎂"},{id:"date",icon:"📅"},{id:"percent",icon:"％"},
+{id:"vat",icon:"🧾"},{id:"words",icon:"✍️"},{id:"units",icon:"📏"},
+{id:"time",icon:"⏱️"},{id:"password",icon:"🔐"}
+];
+let language="tr",current=null;
+const $=id=>document.getElementById(id);
+const t=()=>data[language];
+function render(){
+ const x=t();
+ $("tag").textContent=x.tag;
+ $("headline").innerHTML=x.headline;
+ $("intro").textContent=x.intro;
+ $("search").placeholder=x.search;
+ $("searchBtn").textContent=x.searchBtn;
+ $("toolsTitle").textContent=x.tools;
+ $("count").textContent=x.count;
+ $("aboutTitle").textContent=x.about;
+ $("aboutText").textContent=x.aboutText;
+ $("foot").textContent=x.foot;
+ $("lang").textContent=language==="tr"?"EN":"TR";
+ $("calculate").textContent=x.calc;
+ $("reset").textContent=x.reset;
+ $("result").textContent=x.placeholder;
+ const q=$("search").value.toLocaleLowerCase(language);
+ $("grid").innerHTML="";
+ tools.forEach((item,i)=>{
+  const title=x.titles[i],desc=x.desc[i];
+  if(q&&!title.toLocaleLowerCase(language).includes(q)&&!desc.toLocaleLowerCase(language).includes(q))return;
+  const card=document.createElement("button");
+  card.className="card";
+  card.innerHTML=`<div class="icon">${item.icon}</div><strong>${title}</strong><p>${desc}</p>`;
+  card.onclick=()=>openTool(item.id);
+  $("grid").appendChild(card);
+ });
+ if(!$("grid").children.length)$("grid").innerHTML=`<div class="empty">${language==="tr"?"Araç bulunamadı.":"No tools found."}</div>`;
+}
+function field(label,type,id,value){
+ return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" ${value!==undefined?`value="${value}"`:""}></div>`;
+}
+function selectField(label,id,options){
+ return `<div class="field"><label>${label}</label><select id="${id}">${options}</select></div>`;
+}
+function openTool(id){
+ current=id;
+ const x=t(),l=x.labels;
+ let html="";
+ if(id==="age")html=field(l[0],"date","a");
+ if(id==="date")html=field(l[1],"date","a")+field(l[2],"date","b");
+ if(id==="percent")html=field(l[3],"number","a")+field(l[4],"number","b");
+ if(id==="vat")html=field(l[5],"number","a")+field(l[6],"number","b",20);
+ if(id==="words")html=`<div class="field"><label>${l[7]}</label><textarea id="a"></textarea></div>`;
+ if(id==="units")html=field(l[8],"number","a")+selectField(l[9],"from",x.units.map((v,i)=>`<option value="${i}">${v}</option>`).join(""))+selectField(l[10],"to",x.units.map((v,i)=>`<option value="${i}" ${i===1?"selected":""}>${v}</option>`).join(""));
+ if(id==="time")html=field(l[11],"time","a")+field(l[12],"number","b",30);
+ if(id==="password")html=field(l[13],"number","a",16);
+ $("workTitle").textContent=x.titles[tools.findIndex(v=>v.id===id)];
+ $("formArea").innerHTML=`<div class="fields">${html}</div>`;
+ $("result").textContent=x.placeholder;
+ $("workspace").classList.add("show");
+ $("workspace").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function calculate(){
+ const x=t(),a=$("a")?.value,b=$("b")?.value;
+ const n=Number(a),m=Number(b);
+ const fail=()=>{$("result").textContent=x.invalid;};
+ let output="";
+ if(current==="age"){
+  if(!a||new Date(a)>new Date()){fail();return;}
+  const birth=new Date(a+"T00:00:00"),now=new Date();
+  let years=now.getFullYear()-birth.getFullYear();
+  let months=now.getMonth()-birth.getMonth();
+  let days=now.getDate()-birth.getDate();
+  if(days<0){months--;days+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}
+  if(months<0){years--;months+=12;}
+  output=`${years} ${x.years}, ${months} ${x.months}, ${days} ${x.days}`;
+ }else if(current==="date"){
+  if(!a||!b||new Date(a)>new Date(b)){fail();return;}
+  output=`${Math.round((new Date(b)-new Date(a))/86400000)} ${x.days}`;
+ }else if(current==="percent"){
+  if(a===""||b===""||!Number.isFinite(n+m)){fail();return;}
+  output=(n*m/100).toLocaleString();
+ }else if(current==="vat"){
+  if(a===""||b===""||n<0||m<0){fail();return;}
+  output=language==="tr"?`KDV: ${(n*m/100).toFixed(2)} · Toplam: ${(n*(1+m/100)).toFixed(2)}`:`VAT: ${(n*m/100).toFixed(2)} · Total: ${(n*(1+m/100)).toFixed(2)}`;
+ }else if(current==="words"){
+  const words=a.trim()?a.trim().split(/\s+/).length:0;
+  output=language==="tr"?`${words} kelime · ${a.length} karakter`:`${words} words · ${a.length} characters`;
+ }else if(current==="units"){
+  if(a===""||n<0){fail();return;}
+  const factors=[1,1000,.01,.001];
+  output=(n*factors[Number($("from").value)]/factors[Number($("to").value)]).toLocaleString(undefined,{maximumFractionDigits:8})+" "+x.units[Number($("to").value)];
+ }else if(current==="time"){
+  if(!a||b===""||!Number.isFinite(m)){fail();return;}
+  let [h,min]=a.split(":").map(Number);
+  let total=((h*60+min+m)%1440+1440)%1440;
+  output=String(Math.floor(total/60)).padStart(2,"0")+":"+String(total%60).padStart(2,"0");
+ }else if(current==="password"){
+  const len=Math.floor(n);
+  if(!Number.isFinite(n)||len<8||len>64){$("result").textContent=language==="tr"?"Uzunluk 8 ile 64 arasında olmalı.":"Length must be between 8 and 64.";return;}
+  const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*";
+  const bytes=new Uint32Array(len);crypto.getRandomValues(bytes);
+  output=Array.from(bytes,v=>chars[v%chars.length]).join("");
+ }
+ $("result").textContent=output;
+}
+$("lang").onclick=()=>{language=language==="tr"?"en":"tr";render();if(current)openTool(current);};
+$("search").addEventListener("input",render);
+$("searchBtn").onclick=render;
+$("calculate").onclick=calculate;
+$("close").onclick=()=>{$("workspace").classList.remove("show");current=null;};
+$("reset").onclick=()=>{openTool(current);};
+render();
+</script>
+</body>
+</html>
